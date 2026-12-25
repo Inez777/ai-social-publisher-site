@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="How the AI SOCIAL PUBLISHER project website and current macOS development build handle data.">
+  <meta name="referrer" content="strict-origin-when-cross-origin"><meta name="color-scheme" content="light">
+  <title>Privacy policy — AI SOCIAL PUBLISHER</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header"><div class="wrap header-inner"><a class="brand" href="index.html" aria-label="AI SOCIAL PUBLISHER home"><img src="icon.svg" width="37" height="37" alt=""><span>AI SOCIAL<br>PUBLISHER</span></a><nav aria-label="Main navigation"><a href="index.html#features">Overview</a><a href="privacy.html" aria-current="page">Privacy</a><a href="terms.html">Terms</a><a href="index.html#contact">Contact</a></nav></div></header>
+  <main id="main" class="wrap legal">
+    <p class="eyebrow">AI SOCIAL PUBLISHER</p><h1>Privacy policy</h1><p class="date">Last updated: 25 December 2026 · Current development preview</p>
+    <div class="summary" lang="zh-CN">隐私摘要：本网站只是静态应用介绍页，不读取 Mac 视频库、不提供登录或上传功能。应用主要在本地存储资料；真实 AI 请求和社交平台传输需用户启用并明确授权。GitHub Pages 本身会为安全目的记录访问者 IP。下文说明当前版本的具体处理方式与限制。</div>
+    <h2>1. Project and scope</h2>
+    <p>This policy describes this public project website and the current development build of AI SOCIAL PUBLISHER. The project is maintained through GitHub account <a href="https://github.com/Inez777" rel="noopener noreferrer">Inez777</a>. It is an independent macOS project, not a service operated by Google, Meta or X. Features and data handling may change in a later version; relevant changes will be reflected here.</p>
+    <h2>2. This website</h2>
+    <p>The website consists of static HTML, CSS and a local SVG icon. We have not added analytics, advertising, tracking scripts, external fonts, embedded players, application login, contact forms or cookies. Visiting the site does not connect a social account, read a video library or start an API request from the macOS app.</p>
+    <p>GitHub Pages hosts the site. GitHub states that visitors’ IP addresses are logged and stored for security purposes, whether or not they are signed in. GitHub controls this hosting data under its own policy; this project does not set GitHub’s log retention period. See <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection" rel="noopener noreferrer">GitHub Pages data collection</a> and the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener noreferrer">GitHub Privacy Statement</a>.</p>
+    <h2>3. Local application data</h2>
+    <p>The macOS app reads video directories selected by the user, using macOS sandbox folder authorization and security-scoped bookmarks. Original video files remain in their directories. Library scanning and preview are designed to read those files without moving, editing or deleting them.</p>
+    <p>Local SQLite records include paths and authorization bookmarks, file metadata and fingerprints, series and episode information, draft versions and content sources, approval and lock states, account identifiers, scheduling and upload records, cost reservations and execution logs. Generated thumbnails and, when requested, extracted frames or transcript evidence are stored locally. On-device speech recognition is requested when available; the current implementation does not silently substitute cloud speech recognition when it is unavailable.</p>
+    <h2>4. AI requests</h2>
+    <p>Mock mode runs locally and is labelled as simulated. It does not send material to an AI provider. A real OpenAI-compatible provider requires configuration, enablement, consent and budget checks. The current AI request adapter can send supplied scripts, synopses or transcript text; selected extracted frames may also be sent with separate frame consent when the request uses them. It does not send the entire original video as an AI request.</p>
+    <p>The selected provider receives the authorized request and applies its own processing, retention and pricing terms. No project-wide promise of a provider’s zero retention is made. Real provider calls have not completed end-to-end validation in the current preview. Do not enable a provider for private or business material without reviewing that provider’s terms and your permission to share the material.</p>
+    <h2>5. Social accounts and transfers</h2>
+    <p>OAuth occurs in the system browser. Selected platform services receive the information required for authorization and any separately approved test, such as a video, title or caption, tags, account/channel ID and visibility settings. Connecting an account or approving a draft alone does not approve an upload or post.</p>
+    <ul>
+      <li><strong>YouTube:</strong> the current real-upload path requires a dedicated, explicitly confirmed private test. The requested scopes are youtube.upload and youtube.readonly for upload, channel identity and processing/privacy checks. Public, batch and automatic real uploads are disabled.</li>
+      <li><strong>Instagram:</strong> the adapter uses Instagram Login for professional accounts. It requires a user-controlled HTTPS companion service for server-side secret exchange and public hosting of the packaged test clip. A hosted test clip is publicly retrievable by URL even before a Reel is published. The companion temporarily holds OAuth material for a single delivery; any hosting and reverse-proxy logs must also be configured appropriately by its operator. This website is not that companion service.</li>
+      <li><strong>X:</strong> the adapter uses native OAuth 2.0 with PKCE. Identity checks and resource requests may cost money and require separate cost approval. The current budget is zero. Visibility is checked against the target account; X protected accounts are not described as YouTube-style private uploads.</li>
+    </ul>
+    <p>Real Instagram/X authorization and posting have not yet been verified. Their current test route accepts only the project’s fixed synthetic clips, not formal video-library works. External platform processing and any approved publication are governed by those platforms’ policies. A local cancellation is not a remote deletion.</p>
+    <h2>6. Credentials and logs</h2>
+    <p>API keys, access/refresh tokens and secret resumable-session information are stored in macOS Keychain where applicable, rather than as plaintext in SQLite or public website files. Instagram’s application secret belongs only in the user-controlled companion server’s secret environment, not this website or the desktop binary. SQLite holds account identity and opaque Keychain references. Application request logs are designed to record redacted event and error codes, not credentials or authorization codes.</p>
+    <h2>7. Retention and control</h2>
+    <p>Local records, caches and history generally remain on the user’s Mac until removed through available application or operating-system data controls. The current preview does not provide a complete automatic data-erasure workflow. Backups and remote platform records have their own retention. This public website cannot remotely inspect or erase the app’s local database or the user’s videos.</p>
+    <p>Users can stop external requests, revoke application access in the relevant platform’s account settings, and use an available disconnect control in the app. A disconnect does not imply deletion of local audit history or content already accepted by a platform. Contact the maintainer about data you have supplied to the project; do not send credentials or raw private videos in a public issue.</p>
+    <h2>8. Contact and support information</h2>
+    <p>General support and privacy questions: <a href="https://github.com/Inez777/ai-social-publisher-site/issues" rel="noopener noreferrer">project GitHub Issues</a>, maintained by <a href="https://github.com/Inez777" rel="noopener noreferrer">Inez777</a>. Issues and comments are public and are handled by GitHub under its policy. For a sensitive matter, first request an appropriate follow-up channel without disclosing sensitive details. We have not published a private email address or invented a separate support organization.</p>
+  </main>
+  <footer class="site-footer"><div class="wrap footer-inner"><span>AI SOCIAL PUBLISHER · Development preview</span><div class="footer-links"><a href="index.html">Home</a><a href="terms.html">Terms of use</a><a href="index.html#contact">Developer contact</a></div></div></footer>
+</body>
+</html>
